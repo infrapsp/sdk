@@ -23,6 +23,7 @@ export const TransactionChargebackSummaryResponseSchema = z.object({
   holdAmount: z.number().openapi({ description: 'Total amount of all related chargebacks on hold in cents', example: 10000 }),
   reason: z.enum(TransactionChargebackReason).openapi({ description: 'Reason of the chargeback', example: TransactionChargebackReason.FRAUD }),
   isGuaranteePaid: z.boolean().openapi({ description: 'Indicate if chargeback guarantee has been paid', example: false }),
+  guaranteeAmount: z.number().default(0).openapi({ description: 'Total amount returned by the chargeback guarantee in cents', example: 0 }),
   maximumAttendanceDate: ZodSchemas.elasticDate().openapi({
     description: 'Deadline to submit documents to dispute the chargeback',
     example: '2021-11-25T20:00:00.000Z',

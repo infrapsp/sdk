@@ -12,15 +12,15 @@ export const NotificationTemplateResponseSchema = z.object({
     },
   }),
   bellTemplate: z.string().nullable().openapi({
-    description: 'Vento template to render the bell notification',
+    description: 'Handlebars template to render the bell notification',
     example: 'Hi, {{bellTo}}, you have a new notification',
   }),
   emailTemplate: z.string().nullable().openapi({
-    description: 'Vento template to render the email notification',
+    description: 'Handlebars template to render the email notification',
     example: 'Hi, {{emailTo}}, you have a new notification',
   }),
   emailSubjectTemplate: z.string().nullable().openapi({
-    description: 'Vento template to render the email subject',
+    description: 'Handlebars template to render the email subject',
     example: 'New notification for {{emailTo}}',
   }),
   slackTemplate: z.string().nullable(),

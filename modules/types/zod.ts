@@ -5,6 +5,7 @@ import { DocumentType } from '../../modules/types/merchant/types.ts';
 import { AuthScope } from '../../modules/types/auth/types.ts';
 
 export const ZodSchemas = {
+  httpsUrl: () => z.url().refine((value) => URL.parse(value)?.protocol === 'https:', 'url must use https'),
   datetime: () => z.iso.datetime().pipe(z.coerce.date()).or(z.date()),
   elasticDate: () => z.iso.datetime({ offset: true }).pipe(z.coerce.date()),
   nanoid: () => z.string().length(21).regex(/^[0-9a-zA-Z_]+$/),

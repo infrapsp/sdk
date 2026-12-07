@@ -57,7 +57,7 @@ export const CreatePreTransactionBodySchema = z.object({
     description: 'The maximum number of attempts allowed for the pre transaction',
     example: 3,
   }),
-  notifyUrl: z.url().optional().openapi({
+  notifyUrl: ZodSchemas.httpsUrl().optional().openapi({
     example: 'https://example.com',
     description: 'url that we will notify any transaction updates (via webhooks)',
   }),

@@ -29,16 +29,16 @@ export class HttpClient {
   }
 
   private request(url: string, method: string, requestInit: RequestInit = {}) {
-    return catcherAsync(() =>
-      fetch(this.baseUrl + url, {
+    return catcherAsync(() => {
+      const headers = new Headers(this.requestInit.headers);
+      new Headers(requestInit?.headers).forEach((value, key) => headers.set(key, value));
+
+      return fetch(this.baseUrl + url, {
         ...this.requestInit,
         ...requestInit,
         method,
-        headers: {
-          ...this.requestInit.headers,
-          ...requestInit?.headers,
-        },
-      })
-    );
+        headers,
+      });
+    });
   }
 }

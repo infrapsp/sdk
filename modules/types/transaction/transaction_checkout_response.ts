@@ -3,9 +3,10 @@ import { PaymentMethod, TransactionStatus } from '../../../modules/types/transac
 import { Gender } from '../../../modules/types/merchant/types.ts';
 import { ZodSchemas } from '../../../modules/types/zod.ts';
 import {
+  TransactionBoletoMethodSettingsResponseSchema,
   TransactionItemResponseSchema,
   TransactionMethodDataResponseSchema,
-  TransactionMethodSettingsResponseSchema,
+  TransactionPixMethodSettingsResponseSchema,
 } from '../../../modules/types/transaction/transaction_response.ts';
 
 export const TransactionCheckoutShippingResponseSchema = z.object({
@@ -19,19 +20,25 @@ export const TransactionCheckoutCustomerResponseSchema = z.object({
   gender: z.enum(Gender).openapi({ example: Gender.MALE }),
 });
 
+export const TransactionCheckoutCardMethodSettingsResponseSchema = z.object({
+  installments: z.number().positive().int().openapi({ description: 'number of installments for the transaction', example: 3 }),
+});
+
+export const TransactionCheckoutMethodSettingsResponseSchema = TransactionPixMethodSettingsResponseSchema.openapi({ title: 'Pix' })
+  .or(TransactionBoletoMethodSettingsResponseSchema.openapi({ title: 'Boleto' }))
+  .or(TransactionCheckoutCardMethodSettingsResponseSchema.openapi({ title: 'Credit card / Wallet' }))
+  .or(z.object({}).openapi({ title: 'Empty' }));
+
 export const TransactionCheckoutResponseSchema = z.object({
   id: ZodSchemas.nanoid().openapi({ example: 'gnQjJatJSrhxaGtXeTuDd' }),
   merchantId: ZodSchemas.nanoid().openapi({ example: 'CRutyJmJHin46NXnRdCj' }),
   preTransactionId: ZodSchemas.nanoid().nullable().optional().openapi({ example: 'TN6wQQOoe3Au3CrspWS0r' }),
-  providerId: z.string().nullable().optional().openapi({ example: 'b8d32335507746d381daf2d38db89111c496089b15' }),
   status: z.enum(TransactionStatus).openapi({ example: TransactionStatus.WAITING_PAYMENT }),
   method: z.enum(PaymentMethod).openapi({ example: PaymentMethod.PIX }),
-  methodSettings: TransactionMethodSettingsResponseSchema.openapi({ description: 'one of the schemas depending on the payment method' }),
+  methodSettings: TransactionCheckoutMethodSettingsResponseSchema.openapi({ description: 'one of the schemas depending on the payment method' }),
   items: z.array(TransactionItemResponseSchema).openapi({ description: 'describe the items that compose the transaction' }),
-  shipping: TransactionCheckoutShippingResponseSchema.optional().nullable().openapi({ description: 'shipping information' }),
   methodData: TransactionMethodDataResponseSchema.openapi({ description: 'one of the schemas depending on the payment method' }),
   amount: z.number().positive().int().openapi({ example: 1000 }),
-  customer: TransactionCheckoutCustomerResponseSchema.optional().nullable().openapi({ description: 'customer information' }),
   externalId: z.string().nullable().openapi({ description: 'external id for the transaction', example: 'my_ext_id' }),
   createdAt: z.date().openapi({ example: '2021-10-25T20:00:00.000Z' }),
   updatedAt: z.date().openapi({ example: '2021-10-25T20:00:00.000Z' }),

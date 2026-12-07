@@ -78,9 +78,11 @@ export class InfraPSPClient {
   public readonly webhooks: WebhookHandler;
 
   constructor(config: InfraPSPClientConfig) {
-    const headers: HeadersInit = {};
+    const merged = new Headers(config.headers);
 
-    if (config.apiKey) headers.Authorization = 'Bearer ' + config.apiKey;
+    if (config.apiKey) merged.set('Authorization', 'Bearer ' + config.apiKey);
+
+    const headers = Object.fromEntries(merged);
 
     this.httpClient = new HttpClient(config.baseUrl, { headers });
 

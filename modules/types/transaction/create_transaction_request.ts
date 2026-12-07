@@ -196,7 +196,7 @@ export const BaseCreateTransactionBodySchema = z.object({
   methodSettings: CreateTransactionMethodSettingsBodySchema.openapi({ description: 'one of the schemas, depending on the payment method' }),
   items: z.array(CreateTransactionItemBodySchema).openapi({ description: 'describe the items that compose the transaction' }),
   shipping: CreateTransactionShippingBodySchema.optional().nullable().openapi({ description: 'shipping information' }),
-  notifyUrl: z.url().optional().openapi({
+  notifyUrl: ZodSchemas.httpsUrl().optional().openapi({
     example: 'https://example.com',
     description: 'url that we will notify any transaction updates (via webhooks)',
   }),

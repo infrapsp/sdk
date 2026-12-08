@@ -1,12 +1,13 @@
 import { AsyncResult } from '../../../modules/types/result.ts';
 import { validateResponse } from '../../../modules/infrapsp/validate_response.ts';
-import { MerchantResponseDto } from '../../../modules/types/merchant/merchant_response.ts';
+import { MerchantBankAccountResponseDto, MerchantResponseDto } from '../../../modules/types/merchant/merchant_response.ts';
 import { RestrictUpdateMerchantBodySchema, UpdateMerchantBodySchema } from '../../../modules/types/merchant/update_merchant_request.ts';
 import { FindMerchantQuerySchema } from '../../../modules/types/merchant/find_merchant_request.ts';
 import type { HttpClient } from '../../../modules/http/http_client.ts';
 import type { z } from 'npm:@hono/zod-openapi@1.4.0';
 import { UploadMerchantLogoBodySchema } from '../../../modules/types/merchant/upload_merchant_logo_request.ts';
 import { isError } from '../../../modules/errors/is_error.ts';
+import { UpdateMerchantBankAccountBodySchema } from '../../../modules/types/merchant/update_merchant_bank_account_request.ts';
 
 export class MerchantHandler {
   private readonly basePath = '/v1/merchants';
@@ -80,6 +81,29 @@ export class MerchantHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+      },
+    });
+
+    if (isError(response)) return response;
+
+    const data = await response.json();
+    const status = response.status;
+
+    return validateResponse({ data, status });
+  }
+
+  async updateMyBankAccount(
+    body: z.input<typeof UpdateMerchantBankAccountBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<MerchantBankAccountResponseDto> {
+    const response = await this.httpClient.put(`${this.basePath}/me/bank-account`, {
+      ...requestInit,
+      body: JSON.stringify(body),
+      headers: {
+        ...requestInit.headers,
+        'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 

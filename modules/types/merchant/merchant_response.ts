@@ -141,4 +141,5 @@ export const MerchantResponseSchema = z.object({
 
 export type MerchantSettingsResponseDto = z.infer<typeof MerchantSettingsResponseSchema>;
 export type MerchantBillingResponseDto = z.infer<typeof MerchantBillingResponseSchema>;
+export type MerchantBankAccountResponseDto = z.infer<typeof MerchantBankAccountResponseSchema>;
 export type MerchantResponseDto = z.infer<typeof MerchantResponseSchema>;

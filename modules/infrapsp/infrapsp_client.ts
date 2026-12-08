@@ -36,6 +36,7 @@ import { FeatureFlagHandler } from '../../modules/infrapsp/handlers/feature_flag
 import { TagHandler } from '../../modules/infrapsp/handlers/tag_handler.ts';
 import { PolicyViolationHandler } from '../../modules/infrapsp/handlers/policy_violation_handler.ts';
 import { InterTransferHandler } from '../../modules/infrapsp/handlers/inter_transfer_handler.ts';
+import { VerificationCodeHandler } from '../../modules/infrapsp/handlers/verification_code_handler.ts';
 
 export class InfraPSPClient {
   private readonly httpClient: HttpClient;
@@ -76,6 +77,7 @@ export class InfraPSPClient {
   public readonly operations: OperationHandler;
   public readonly tiers: TierHandler;
   public readonly webhooks: WebhookHandler;
+  public readonly verificationCodes: VerificationCodeHandler;
 
   constructor(config: InfraPSPClientConfig) {
     const merged = new Headers(config.headers);
@@ -119,6 +121,7 @@ export class InfraPSPClient {
     this.tiers = new TierHandler(this.httpClient);
     this.operations = new OperationHandler(this.httpClient);
     this.webhooks = new WebhookHandler(this.httpClient);
+    this.verificationCodes = new VerificationCodeHandler(this.httpClient);
     this.policyViolations = new PolicyViolationHandler(this.httpClient);
     this.records = new RecordHandler(this.httpClient);
     this.registrations = new RegistrationHandler(this.httpClient);

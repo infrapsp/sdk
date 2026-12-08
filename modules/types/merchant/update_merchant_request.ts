@@ -1,13 +1,9 @@
 import { z } from 'npm:@hono/zod-openapi@1.4.0';
 import { BaseParamsSchema } from '../../../modules/types/base/requests.ts';
 import { ZodHelpers, ZodSchemas } from '../../../modules/types/zod.ts';
-import {
-  MerchantAutoTransferFrequency,
-  MerchantBankAccountType,
-  MerchantPaymentMethodStatus,
-  MerchantStatus,
-} from '../../../modules/types/merchant/types.ts';
+import { MerchantAutoTransferFrequency, MerchantPaymentMethodStatus, MerchantStatus } from '../../../modules/types/merchant/types.ts';
 import { UpdateAddressBodySchema } from '../../../modules/types/address/update_address_request.ts';
+import { UpdateMerchantBankAccountBodySchema } from '../../../modules/types/merchant/update_merchant_bank_account_request.ts';
 
 export const UpdateMerchantParamsSchema = BaseParamsSchema;
 
@@ -68,19 +64,6 @@ export const UpdateMerchantSettingsBodySchema = z.object({
   softDescriptor: z.string().regex(/^[A-Z0-9]*$/).max(18).optional().openapi({ example: 'MYSTORE' }),
   primaryColor: z.string().max(7).regex(/^#[0-9A-F]{6}$/).optional().openapi({ example: '#000000' }),
   secondaryColor: z.string().max(7).regex(/^#[0-9A-F]{6}$/).optional().openapi({ example: '#000000' }),
-});
-
-export const UpdateMerchantBankAccountBodySchema = z.object({
-  ispb: z.string().min(1).max(8).openapi({ description: 'ispb of the bank', example: '23527532' }),
-  bankBranch: z.string().min(1).max(4).openapi({ example: '3741' }),
-  accountNumber: z.string().min(1).max(19).openapi({ example: '66736' }),
-  accountDigit: z.string().min(1).max(1).openapi({ example: '9' }),
-  accountType: z.enum(MerchantBankAccountType).openapi({ example: MerchantBankAccountType.CHECKING }),
-}).transform((dto, ctx) => {
-  if ([MerchantBankAccountType.CHECKING, MerchantBankAccountType.SAVINGS].includes(dto.accountType) && dto.accountNumber.length > 13) {
-    ZodHelpers.issue(ctx, 'accountNumber', 'Account number must be at most 13 characters for checking and savings accounts.');
-  }
-  return dto;
 });
 
 export const UpdateMerchantBillingBodySchema = z.object({

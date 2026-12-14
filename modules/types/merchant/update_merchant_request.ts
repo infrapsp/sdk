@@ -1,7 +1,7 @@
 import { z } from 'npm:@hono/zod-openapi@1.4.0';
 import { BaseParamsSchema } from '../../../modules/types/base/requests.ts';
 import { ZodHelpers, ZodSchemas } from '../../../modules/types/zod.ts';
-import { MerchantAutoTransferFrequency, MerchantPaymentMethodStatus, MerchantStatus } from '../../../modules/types/merchant/types.ts';
+import { MerchantAutoTransferFrequency, MerchantPaymentMethodStatus, MerchantPlatform, MerchantStatus } from '../../../modules/types/merchant/types.ts';
 import { UpdateAddressBodySchema } from '../../../modules/types/address/update_address_request.ts';
 import { UpdateMerchantBankAccountBodySchema } from '../../../modules/types/merchant/update_merchant_bank_account_request.ts';
 
@@ -120,6 +120,10 @@ export const RestrictUpdateMerchantBodySchema = z.object({
     description: 'open field to store information',
   }),
   featureFlags: z.record(z.string(), z.boolean()).openapi({ example: { newCheckout: true }, description: 'feature flags toggled for this merchant' }),
+  platform: z.enum(MerchantPlatform).nullable().openapi({
+    description: 'ecommerce platform the merchant sells on; null clears it',
+    example: MerchantPlatform.VTEX,
+  }),
 }).partial().transform((dto, ctx) => {
   if (Object.keys(dto).length === 0) {
     ZodHelpers.issue(ctx, 'body', 'At least one field must be provided');

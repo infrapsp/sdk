@@ -1,14 +1,21 @@
 import { ZodSchemas } from '../../../modules/types/zod.ts';
 import { z } from 'npm:@hono/zod-openapi@1.4.0';
-import { DocumentType } from '../../../modules/types/merchant/types.ts';
+import { DocumentType, MerchantPlatform } from '../../../modules/types/merchant/types.ts';
 import { RegistrationStatus } from '../../../modules/types/registration/types.ts';
 
 export const RegistrationProviderDataSchema = z.object({
   onboardingUrl: z.string().optional(),
+  variables: z.record(z.string(), z.string()).optional().openapi({ description: 'variables sent to the onboarding template' }),
+});
+
+const RegistrationPlatformSchema = z.enum(MerchantPlatform).optional().openapi({
+  description: 'ecommerce platform the merchant sells on; copied to the merchant on approval',
+  example: MerchantPlatform.LOJA_INTEGRADA,
 });
 
 export const RegistrationMerchantDataSchema = z.object({
-  url: z.string(),
+  platform: RegistrationPlatformSchema,
+  url: z.string().optional(),
   personName: z.string(),
   personEmail: z.string(),
   companyName: z.string().optional(),
@@ -26,7 +33,7 @@ export const RegistrationMerchantDataSchema = z.object({
       number: z.string(),
     }),
   }),
-}).openapi({ title: 'Merchant data' }).or(z.object({}).openapi({ title: 'Empty' }));
+}).openapi({ title: 'Merchant data' }).or(z.object({ platform: RegistrationPlatformSchema }).openapi({ title: 'Pending provider data' }));
 
 export const RegistrationResponseSchema = z.object({
   id: ZodSchemas.nanoid().openapi({ example: 'mbWVijmG5JTUSi4PQZVKv' }),

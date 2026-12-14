@@ -11,6 +11,10 @@ export const ApiKeyResponseSchema = z.object({
     description: 'scopes added to the ones granted by the role',
     example: ['transaction:read', 'transfer:write'],
   }),
+  allowedIps: z.array(z.string()).openapi({
+    description: 'IPs or CIDR ranges allowed to use the key; empty allows any IP',
+    example: ['203.0.113.7', '198.51.100.0/24'],
+  }),
   expiresAt: z.date().optional().nullable().openapi({ example: '2021-07-29T14:00:00Z' }),
   createdAt: z.date().openapi({ example: '2021-07-29T14:00:00Z' }),
 });

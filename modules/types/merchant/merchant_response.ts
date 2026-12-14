@@ -5,6 +5,7 @@ import {
   MerchantAutoTransferFrequency,
   MerchantBankAccountType,
   MerchantPaymentMethodStatus,
+  MerchantPlatform,
   MerchantStatus,
 } from '../../../modules/types/merchant/types.ts';
 import { AddressResponseSchema } from '../../../modules/types/address/address_response.ts';
@@ -126,6 +127,10 @@ export const MerchantResponseSchema = z.object({
   statusHistory: z.array(MerchantStatusHistoryResponseSchema).openapi({ description: 'history of status changes' }),
   tradingName: z.string().openapi({ example: 'trading name' }),
   url: z.string().openapi({ example: 'https://example.com' }),
+  platform: z.enum(MerchantPlatform).nullable().optional().openapi({
+    description: 'ecommerce platform the merchant sells on; null when not informed',
+    example: MerchantPlatform.LOJA_INTEGRADA,
+  }),
   tags: z.array(z.string()).openapi({ example: ['tag-1', 'tag-2'] }),
   createdAt: z.date().openapi({ example: '2024-01-01T00:00:00Z' }),
   updatedAt: z.date().openapi({ example: '2024-01-01T00:00:00Z' }),

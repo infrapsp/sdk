@@ -1,4 +1,4 @@
-import { EmptyObject } from '../../../modules/types/base/types.ts';
+import { MerchantPlatform } from '../../../modules/types/merchant/types.ts';
 
 export enum RegistrationStatus {
   CREATED = 'created',
@@ -13,8 +13,10 @@ export enum RegistrationType {
   REGULARIZATION = 'regularization',
 }
 
-export type RegistrationMerchantData = EmptyObject | {
-  url: string;
+// platform vem na criação; o resto só depois da CAF
+export type RegistrationMerchantData = { platform?: MerchantPlatform } | {
+  platform?: MerchantPlatform;
+  url?: string;
   personName: string;
   personEmail: string;
   companyName?: string;

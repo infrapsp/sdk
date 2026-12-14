@@ -30,6 +30,33 @@ export type TransferPixMethodDestination = {
   urContractEffectProviderId?: string;
   numCtrlCip?: string;
   nuLiquid?: string;
+  providerResponse?: TransferProviderResponse;
+};
+
+// Resposta do provider com nomes em inglês, sem os dados do pagador
+export type TransferProviderResponse = {
+  paymentId?: string;
+  status?: string;
+  batchNumber?: string;
+  entryNumber?: string;
+  paymentType?: string;
+  paymentTypeDescription?: string;
+  paymentDate?: string;
+  amount?: string;
+  companyReference?: string;
+  receiptDescription?: string;
+  message?: string;
+  bank?: string;
+  ispb?: string;
+  documentNumber?: string;
+  name?: string;
+  accountType?: string;
+  personType?: string;
+  pixKey?: string;
+  receipt?: string;
+  reason?: string;
+  rejectionReasons?: { code: string; description: string }[];
+  history?: { status: string; date: string; operatorCode: string }[];
 };
 
 export type TransferMethodDestination = EmptyObject | TransferPixMethodDestination;

@@ -15,6 +15,11 @@ export enum DocumentType {
   CNPJ = 'cnpj',
 }
 
+export enum MerchantPlatform {
+  LOJA_INTEGRADA = 'loja_integrada',
+  VTEX = 'vtex',
+}
+
 export enum MerchantAutoTransferFrequency {
   DAILY = 'daily',
   WEEKLY = 'weekly',

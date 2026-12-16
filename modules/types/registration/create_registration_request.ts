@@ -9,13 +9,14 @@ export const StoreUrlSchema = ZodSchemas.httpsUrl()
 export const CreateRegistrationBodySchema = z.object({
   documentNumber: ZodSchemas.document().openapi({ description: 'cpf or cnpj number without punctuation', example: '88550339997', type: 'string' }),
   documentType: z.enum(DocumentType).openapi({ description: 'cpf or cnpj', example: DocumentType.CPF }),
-  platform: z.enum(MerchantPlatform).openapi({
+  // Opcionais até o front novo subir; sem url a CAF ainda coleta a loja
+  platform: z.enum(MerchantPlatform).optional().openapi({
     description: 'ecommerce platform the merchant sells on; copied to the merchant on approval',
     example: MerchantPlatform.LOJA_INTEGRADA,
   }),
   variables: z.object({
-    url: StoreUrlSchema.openapi({ description: 'store url; becomes the merchant url on approval', example: 'https://minhaloja.com.br' }),
-  }).catchall(z.string()).openapi({
+    url: StoreUrlSchema.optional().openapi({ description: 'store url; becomes the merchant url on approval', example: 'https://minhaloja.com.br' }),
+  }).catchall(z.string()).optional().openapi({
     description: 'variables to be used in the onboarding template',
     example: {
       redirectTo: 'https://example.com/redirect',

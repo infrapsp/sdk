@@ -12,7 +12,11 @@ export class WebhookHandler {
 
   constructor(private readonly httpClient: HttpClient) {}
 
-  async create(body: z.input<typeof CreateWebhookBodySchema>, requestInit: RequestInit = {}): AsyncResult<WebhookResponseDto> {
+  async create(
+    body: z.input<typeof CreateWebhookBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<WebhookResponseDto> {
     const url = this.basePath;
 
     const response = await this.httpClient.post(url, {
@@ -21,6 +25,7 @@ export class WebhookHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 
@@ -44,7 +49,12 @@ export class WebhookHandler {
     return validateResponse({ data, status: response.status });
   }
 
-  async update(id: string, body: z.input<typeof UpdateWebhookBodySchema>, requestInit: RequestInit = {}): AsyncResult<WebhookResponseDto> {
+  async update(
+    id: string,
+    body: z.input<typeof UpdateWebhookBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<WebhookResponseDto> {
     const url = this.basePath;
 
     const response = await this.httpClient.patch(`${url}/${id}`, {
@@ -53,6 +63,7 @@ export class WebhookHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 

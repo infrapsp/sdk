@@ -37,6 +37,7 @@ import { TagHandler } from '../../modules/infrapsp/handlers/tag_handler.ts';
 import { PolicyViolationHandler } from '../../modules/infrapsp/handlers/policy_violation_handler.ts';
 import { InterTransferHandler } from '../../modules/infrapsp/handlers/inter_transfer_handler.ts';
 import { VerificationCodeHandler } from '../../modules/infrapsp/handlers/verification_code_handler.ts';
+import { ExternalUserHandler } from '../../modules/infrapsp/handlers/external_user_handler.ts';
 
 export class InfraPSPClient {
   private readonly httpClient: HttpClient;
@@ -47,6 +48,7 @@ export class InfraPSPClient {
   public readonly checkout: CheckoutHandler;
   public readonly dashboard: DashboardHandler;
   public readonly externalAuth: ExternalAuthHandler;
+  public readonly externalUsers: ExternalUserHandler;
   public readonly feeProposal: FeeProposalHandler;
   public readonly feeRule: FeeRuleHandler;
   public readonly impersonate: ImpersonateHandler;
@@ -122,6 +124,7 @@ export class InfraPSPClient {
     this.operations = new OperationHandler(this.httpClient);
     this.webhooks = new WebhookHandler(this.httpClient);
     this.verificationCodes = new VerificationCodeHandler(this.httpClient);
+    this.externalUsers = new ExternalUserHandler(this.httpClient);
     this.policyViolations = new PolicyViolationHandler(this.httpClient);
     this.records = new RecordHandler(this.httpClient);
     this.registrations = new RegistrationHandler(this.httpClient);

@@ -2,13 +2,6 @@ import { z } from 'npm:@hono/zod-openapi@1.4.0';
 import { ZodHelpers } from '../../../modules/types/zod.ts';
 import { MerchantBankAccountType } from '../../../modules/types/merchant/types.ts';
 
-export const UpdateMerchantBankAccountHeadersSchema = z.object({
-  'x-verification-id': z.string().openapi({
-    description: 'verificationId returned by POST /v1/auth/verification-codes/verify',
-    example: 'V1StGXR8_Z5jdHi6B-myT',
-  }),
-});
-
 export const UpdateMerchantBankAccountBodySchema = z.object({
   ispb: z.string().min(1).max(8).openapi({ description: 'ispb of the bank', example: '23527532' }),
   bankBranch: z.string().min(1).max(4).openapi({ example: '3741' }),

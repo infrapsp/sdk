@@ -10,7 +10,11 @@ export class ApiKeyHandler {
 
   constructor(private readonly httpClient: HttpClient) {}
 
-  async create(body: z.input<typeof CreateApiKeyBodySchema>, requestInit: RequestInit = {}): AsyncResult<ApiKeyResponseDto> {
+  async create(
+    body: z.input<typeof CreateApiKeyBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<ApiKeyResponseDto> {
     const url = this.basePath;
 
     const response = await this.httpClient.post(url, {
@@ -19,6 +23,7 @@ export class ApiKeyHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 

@@ -80,7 +80,11 @@ export class ExternalAuthHandler {
     return validateResponse({ data, status: response.status });
   }
 
-  async create(body: z.input<typeof CreateExternalAuthBodySchema>, requestInit: RequestInit = {}): AsyncResult<ExternalAuthUserResponseDto> {
+  async create(
+    body: z.input<typeof CreateExternalAuthBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<ExternalAuthUserResponseDto> {
     const url = this.basePath;
 
     const response = await this.httpClient.post(url, {
@@ -89,6 +93,7 @@ export class ExternalAuthHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 
@@ -99,7 +104,12 @@ export class ExternalAuthHandler {
     return validateResponse({ data, status: response.status });
   }
 
-  async update(id: string, body: z.input<typeof UpdateExternalAuthBodySchema>, requestInit: RequestInit = {}): AsyncResult<undefined> {
+  async update(
+    id: string,
+    body: z.input<typeof UpdateExternalAuthBodySchema>,
+    verificationId: string,
+    requestInit: RequestInit = {},
+  ): AsyncResult<undefined> {
     const url = `${this.basePath}/${id}`;
 
     const response = await this.httpClient.patch(url, {
@@ -108,6 +118,7 @@ export class ExternalAuthHandler {
       headers: {
         ...requestInit.headers,
         'Content-Type': 'application/json',
+        'x-verification-id': verificationId,
       },
     });
 
